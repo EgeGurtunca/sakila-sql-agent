@@ -6,8 +6,6 @@ Ask a question about the Sakila film-rental database in plain English or Turkish
 it against a read-only copy, reads the error if it got something wrong, fixes it, and hands you the table and
 a one-sentence answer. Fully local: Ollama, no API keys.
 
-<!-- docs/demo.gif -->
-
 This is the third project in a series where I'm working through the LLM stack one layer at a time
 (structured output → retrieval → **agent** → multi-tool system → own model). The previous one,
 [bau-mevzuat-rag](https://github.com/EgeGurtunca/bau-mevzuat-rag), answered questions from documents; this
@@ -231,6 +229,8 @@ rejection, giving up, a "how many" answered with a list), result comparison, the
 
 ## What's next
 
+- The two fixes the held-out run points at: reject a subquery that names a column its own table
+  lacks, and make a "how many" question want exactly one row. Then a new held-out set to score them on
 - Schema retrieval for databases too large to put in the prompt
 - Clarification turn for ambiguous questions instead of guessing
 
