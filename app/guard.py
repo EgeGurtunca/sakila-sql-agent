@@ -7,7 +7,7 @@ BANNED = re.compile(
     r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|TRUNCATE|PRAGMA|ATTACH|DETACH|VACUUM|REINDEX)\b", re.I
 )
 FENCE = re.compile(r"^```(?:sql)?\s*|\s*```$", re.I | re.M)
-LIMIT_RE = re.compile(r"\bLIMIT\s+\d+", re.I)
+LIMIT_RE = re.compile(r"\bLIMIT\s+\d+(\s*(,|OFFSET)\s*\d+)?\s*$", re.I)  # the outer LIMIT, not a subquery's
 
 
 class GuardError(ValueError):

@@ -11,6 +11,15 @@ def test_adds_limit_when_missing():
     assert check("SELECT title FROM film").endswith("LIMIT 200")
 
 
+def test_subquery_limit_does_not_count():
+    sql = "SELECT title FROM film WHERE film_id IN (SELECT film_id FROM inventory LIMIT 5)"
+    assert check(sql).endswith("LIMIT 200")
+
+
+def test_keeps_limit_with_offset():
+    assert check("SELECT title FROM film LIMIT 5 OFFSET 10").endswith("LIMIT 5 OFFSET 10")
+
+
 def test_keeps_existing_limit():
     assert check("SELECT title FROM film LIMIT 5") == "SELECT title FROM film LIMIT 5"
 
