@@ -223,7 +223,7 @@ than 50 correct rows. Eval sets test the tester first.
 pytest
 ```
 
-36 tests, no network: the guard (injection-style inputs, fences, comments), read-only and timeout behaviour
+38 tests, no network: the guard (injection-style inputs, fences, comments, a LIMIT only inside a subquery), read-only and timeout behaviour
 on the real database, the graph with a fake model (happy path, repair after an error, repair after a guard
 rejection, giving up, a "how many" answered with a list), the few-shot example bank (word-overlap ranking,
 Turkish suffixes, saving and loading), result comparison, the API.
