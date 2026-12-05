@@ -4,8 +4,8 @@ import re
 from app import config
 
 BANNED = re.compile(
-    r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|TRUNCATE|PRAGMA|ATTACH|DETACH|VACUUM|REINDEX)\b", re.I
-)
+    r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE(?!\s*\()|TRUNCATE|PRAGMA|ATTACH|DETACH|VACUUM|REINDEX)\b", re.I
+)  # REPLACE(...) is SQLite's string function; REPLACE INTO is still a write
 FENCE = re.compile(r"^```(?:sql)?\s*|\s*```$", re.I | re.M)
 LIMIT_RE = re.compile(r"\bLIMIT\s+\d+(\s*(,|OFFSET)\s*\d+)?\s*$", re.I)  # the outer LIMIT, not a subquery's
 

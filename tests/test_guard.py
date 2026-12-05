@@ -28,7 +28,12 @@ def test_allows_with_cte():
     assert check("WITH t AS (SELECT 1 AS x) SELECT x FROM t").startswith("WITH")
 
 
+def test_allows_replace_function():
+    assert check("SELECT REPLACE(title, ' ', '_') FROM film LIMIT 5").startswith("SELECT REPLACE(")
+
+
 @pytest.mark.parametrize("bad", [
+    "WITH t AS (SELECT 1) REPLACE INTO film(film_id) SELECT 1",
     "DROP TABLE film",
     "SELECT 1; DROP TABLE film",
     "PRAGMA table_info(film)",
